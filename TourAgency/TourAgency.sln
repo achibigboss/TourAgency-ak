@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36717.8 d17.14
+VisualStudioVersion = 17.14.36717.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TourAgency.Api", "..\TourAgency.Api\TourAgency.Api.csproj", "{3151CE85-DB1E-4534-B8E3-C2723CC504E4}"
 EndProject
@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TourAgency.Entities", "..\T
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TourAgency.Repositories", "..\TourAgency.Repositories\TourAgency.Repositories.csproj", "{F2C2FB72-AA60-4DE7-9968-9BBBBD20B3DD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TourAgency.Tests", "..\TourAgency.Tests\TourAgency.Tests.csproj", "{B11D37F5-C73D-40AB-AF7A-0F3AF2E49B9C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TourAgency.Tests", "TourAgency.Tests\TourAgency.Tests.csproj", "{087026DE-F9D0-4A3A-9E2D-C859CDC4C2F5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{F2C2FB72-AA60-4DE7-9968-9BBBBD20B3DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F2C2FB72-AA60-4DE7-9968-9BBBBD20B3DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F2C2FB72-AA60-4DE7-9968-9BBBBD20B3DD}.Release|Any CPU.Build.0 = Release|Any CPU
-		{B11D37F5-C73D-40AB-AF7A-0F3AF2E49B9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{B11D37F5-C73D-40AB-AF7A-0F3AF2E49B9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{B11D37F5-C73D-40AB-AF7A-0F3AF2E49B9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{B11D37F5-C73D-40AB-AF7A-0F3AF2E49B9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{087026DE-F9D0-4A3A-9E2D-C859CDC4C2F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{087026DE-F9D0-4A3A-9E2D-C859CDC4C2F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{087026DE-F9D0-4A3A-9E2D-C859CDC4C2F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{087026DE-F9D0-4A3A-9E2D-C859CDC4C2F5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

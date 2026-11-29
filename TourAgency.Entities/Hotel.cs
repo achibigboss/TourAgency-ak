@@ -10,5 +10,6 @@
         public string? ExtraServices { get; set; }
         public int CityId { get; set; }
         public City City { get; set; } = null!;
+        public ICollection<TourCity> TourCities { get; set; } = null!;
     }
 }

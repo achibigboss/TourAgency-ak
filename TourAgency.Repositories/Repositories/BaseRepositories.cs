@@ -1,0 +1,57 @@
+﻿using Microsoft.EntityFrameworkCore;
+using TourAgency.Repositories.Interfaces;
+
+namespace TourAgency.Repositories.Repositories;
+
+internal abstract class BaseRepositories<T> : IBaseRepositories<T> where T : class
+{
+    protected readonly TourAgencyDbContext _context;
+    protected readonly DbSet<T> _dbSet;
+    public BaseRepositories(TourAgencyDbContext context)
+    {
+        _context = context ?? throw new ArgumentNullException(nameof(context));
+        _dbSet = _context.Set<T>();
+    }
+
+    public virtual T GetById(int id)
+    {
+        ArgumentNullException.ThrowIfNull(id);
+
+        return _dbSet.Find(id)
+            ?? throw new KeyNotFoundException($"{typeof(T).Name} with id '{id}' was not found.");
+    }
+
+    public virtual IEnumerable<T> GetAll()
+    {
+       return _dbSet.AsNoTracking().ToList();
+    }
+
+    public virtual int Insert(T enitity)
+    {
+        ArgumentNullException.ThrowIfNull(enitity);
+
+        _dbSet.Add(enitity);
+        _context.SaveChanges();
+
+        var entry = _context.Entry(enitity);
+        var keyName = entry.Metadata.FindPrimaryKey()!.Properties[0].Name;
+        return Convert.ToInt32(entry.Property(keyName).CurrentValue);
+    }
+
+    public virtual void Update(T enitity)
+    {
+        ArgumentNullException.ThrowIfNull(enitity);
+
+        _dbSet.Update(enitity);
+        _context.SaveChanges();
+    }
+
+    public virtual void Delete(int id)
+    {
+        ArgumentNullException.ThrowIfNull(id);
+
+        var entity = GetById(id);
+        _dbSet.Remove(entity);
+        _context.SaveChanges();
+    }
+}

@@ -1,0 +1,85 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System.Diagnostics.Metrics;
+using TourAgency.Entities;
+using TourAgency.Tests.Bases;
+
+namespace TourAgency.Tests;
+
+public class CountryRepositoryTests : RepositoryTestsBase
+{
+    [Test]
+    public void InsertTest_ShouldInsertValidData()
+    {
+        var country = new Country { CountryName = "Test" };
+
+        var id = UnitOfWork.CountryRepository.Insert(country);
+
+        using var ctx = CreateContext();
+        Assert.That(ctx.Set<Country>().Find(id).CountryName, Is.EqualTo("Test"));
+    }
+
+    [Test]
+    public void UpdateTest_ShouldUpdateValidData()
+    {
+        var country = UnitOfWork.CountryRepository.GetById(1);
+        country.CountryName = "Test3";
+
+        UnitOfWork.CountryRepository.Update(country);
+
+        using var ctx = CreateContext();
+        Assert.That(ctx.Set<Country>().Find(1)!.CountryName, Is.EqualTo(country.CountryName));
+    }
+
+    [Test]
+    public void DeleteTest_ShouldDeleteValidData()
+    {
+        UnitOfWork.CountryRepository.Delete(4);
+
+        using var ctx = CreateContext();
+        var all = UnitOfWork.CountryRepository.GetAll().ToList();
+
+        Assert.That(ctx.Set<Country>().Find(4), Is.Null);
+        Assert.That(all, Has.Count.EqualTo(3));
+    }
+
+    [Test]
+    public void GetById_ShouldGiveById()
+    {
+        var country = UnitOfWork.CountryRepository.GetById(2);
+        using var ctx = CreateContext();
+
+        Assert.That(ctx.Set<Country>().Find(2)!.CountryName, Is.EqualTo(country.CountryName));
+    }
+
+    [Test]
+    public void GetAll_ReturnsSeededCountries()
+    {
+        var all = UnitOfWork.CountryRepository.GetAll().ToList();
+
+        Assert.That(all, Has.Count.EqualTo(4));
+    }
+
+
+    [Test]
+    public void InsertTest_ShouldNotInsertInvalidData()
+    {
+        var country = new Country { CountryName = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" };
+
+        Assert.Throws<DbUpdateException>(() => UnitOfWork.CountryRepository.Insert(country));
+    }
+
+
+    [Test]
+    public void UpdateTest_ShouldNotUpdateInvalidData()
+    {
+        var country = new Country { CountryId = -2, CountryName = "Spain" };
+
+        Assert.Throws<DbUpdateConcurrencyException>(() => UnitOfWork.CountryRepository.Update(country));
+    }
+
+    [Test]
+    public void DeleteTest_ShouldNotDeleteValidData()
+    {
+        Assert.Throws<KeyNotFoundException>(() => UnitOfWork.CountryRepository.Delete(-1));
+    }
+}

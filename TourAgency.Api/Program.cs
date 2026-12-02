@@ -32,13 +32,6 @@ namespace TourAgency.Api
             //app.MapControllers();
 
             //app.Run();
-
-
-            using (var db = new TourAgencyDbContext())
-            {
-                db.Database.EnsureCreated();
-            }
-
         }
     }
 }

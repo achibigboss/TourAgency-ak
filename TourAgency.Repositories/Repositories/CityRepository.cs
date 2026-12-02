@@ -3,7 +3,7 @@ using TourAgency.Repositories.Interfaces;
 
 namespace TourAgency.Repositories.Repositories;
 
-internal sealed class CityRepository :  BaseRepositories<City>, ICityRepository
+internal sealed class CityRepository :  BaseRepository<City>, ICityRepository
 {
     public CityRepository(TourAgencyDbContext context) : base(context)
     {

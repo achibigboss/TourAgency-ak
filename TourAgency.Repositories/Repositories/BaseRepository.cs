@@ -3,11 +3,11 @@ using TourAgency.Repositories.Interfaces;
 
 namespace TourAgency.Repositories.Repositories;
 
-internal abstract class BaseRepositories<T> : IBaseRepositories<T> where T : class
+internal abstract class BaseRepository<T> : IBaseRepositories<T> where T : class
 {
     protected readonly TourAgencyDbContext _context;
     protected readonly DbSet<T> _dbSet;
-    public BaseRepositories(TourAgencyDbContext context)
+    public BaseRepository(TourAgencyDbContext context)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _dbSet = _context.Set<T>();

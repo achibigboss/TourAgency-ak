@@ -13,10 +13,7 @@ public class TourAgencyDbContext : DbContext
     public DbSet<Tourist> Tourist { get; set; } = null!;
     public DbSet<TouristTour> TouristTours { get; set; } = null!;
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        optionsBuilder.UseSqlServer("Server=DESKTOP-RA14EMS\\SQLSERVER;Database=TourAgency;Trusted_Connection=True;TrustServerCertificate=True"); // temporary hardcoded
-    }
+    public TourAgencyDbContext(DbContextOptions<TourAgencyDbContext> options) : base(options) { }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -100,6 +100,7 @@ internal sealed class UnitOfWork : IUnitOfWork
 
         _transaction?.Dispose();
         _transaction = null;
+        _dbContext.Dispose();
         _disposed = true;
     }
 

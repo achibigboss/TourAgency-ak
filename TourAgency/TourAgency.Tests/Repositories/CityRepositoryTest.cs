@@ -26,6 +26,7 @@ public class CityRepositoryTest : RepositoryTestsBase
 
         UnitOfWork.CityRepository.Update(city);
 
+        UnitOfWork.SaveChanges();
         using var ctx = CreateContext();
         Assert.That(ctx.Set<City>().Find(1)!.CityName, Is.EqualTo(city.CityName));
     }
@@ -34,12 +35,11 @@ public class CityRepositoryTest : RepositoryTestsBase
     public void DeleteTest_ShouldDeleteValidData()
     {
         UnitOfWork.CityRepository.Delete(6);
+        UnitOfWork.SaveChanges();
 
         using var ctx = CreateContext();
-        var all = UnitOfWork.CityRepository.GetAll().ToList();
-
-        Assert.That(ctx.Set<Country>().Find(6), Is.Null);
-        Assert.That(all, Has.Count.EqualTo(5));
+        Assert.That(ctx.Set<City>().Find(6), Is.Null);
+        Assert.That(ctx.Set<City>().Count(), Is.EqualTo(5));
     }
 
     [Test]
@@ -73,7 +73,8 @@ public class CityRepositoryTest : RepositoryTestsBase
     {
         var city = new City { CityId = -2, CityName = "Batumi" };
 
-        Assert.Throws<DbUpdateConcurrencyException>(() => UnitOfWork.CityRepository.Update(city));
+        UnitOfWork.CityRepository.Update(city);
+        Assert.Throws<DbUpdateConcurrencyException>(() => UnitOfWork.SaveChanges());
     }
 
     [Test]

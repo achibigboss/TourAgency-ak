@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using TourAgency.Repositories.Interfaces;
 
 namespace TourAgency.Repositories.Repositories;
@@ -13,7 +14,7 @@ internal abstract class BaseRepository<T> : IBaseRepositories<T> where T : class
         _dbSet = _context.Set<T>();
     }
 
-    public virtual T GetById(int id)
+    public virtual T GetById(object id)
     {
         ArgumentNullException.ThrowIfNull(id);
 
@@ -24,6 +25,11 @@ internal abstract class BaseRepository<T> : IBaseRepositories<T> where T : class
     public virtual IEnumerable<T> GetAll()
     {
        return _dbSet.AsNoTracking().ToList();
+    }
+
+    public virtual IEnumerable<T> search(Expression<Func<T, bool>> predicate)
+    {
+        return _dbSet.AsNoTracking().Where(predicate).ToList();
     }
 
     public virtual void Insert(T enitity)
@@ -38,15 +44,13 @@ internal abstract class BaseRepository<T> : IBaseRepositories<T> where T : class
         ArgumentNullException.ThrowIfNull(enitity);
 
         _dbSet.Update(enitity);
-        _context.SaveChanges();
     }
 
-    public virtual void Delete(int id)
+    public virtual void Delete(object id)
     {
         ArgumentNullException.ThrowIfNull(id);
 
         var entity = GetById(id);
         _dbSet.Remove(entity);
-        _context.SaveChanges();
     }
 }

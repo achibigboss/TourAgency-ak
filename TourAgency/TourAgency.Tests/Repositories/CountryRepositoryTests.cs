@@ -15,7 +15,7 @@ public class CountryRepositoryTests : RepositoryTestsBase
         UnitOfWork.SaveChanges();
 
         using var ctx = CreateContext();
-        Assert.That(ctx.Set<Country>().Find(country.CountryId).CountryName, Is.EqualTo("Test"));
+        Assert.That(ctx.Set<Country>().Find(country.CountryId)!.CountryName, Is.EqualTo("Test"));
     }
 
     [Test]
@@ -26,6 +26,7 @@ public class CountryRepositoryTests : RepositoryTestsBase
 
         UnitOfWork.CountryRepository.Update(country);
 
+        UnitOfWork.SaveChanges();
         using var ctx = CreateContext();
         Assert.That(ctx.Set<Country>().Find(1)!.CountryName, Is.EqualTo(country.CountryName));
     }
@@ -34,7 +35,7 @@ public class CountryRepositoryTests : RepositoryTestsBase
     public void DeleteTest_ShouldDeleteValidData()
     {
         UnitOfWork.CountryRepository.Delete(4);
-
+        UnitOfWork.SaveChanges();
         using var ctx = CreateContext();
         var all = UnitOfWork.CountryRepository.GetAll().ToList();
 
@@ -75,7 +76,8 @@ public class CountryRepositoryTests : RepositoryTestsBase
     {
         var country = new Country { CountryId = -2, CountryName = "Spain" };
 
-        Assert.Throws<DbUpdateConcurrencyException>(() => UnitOfWork.CountryRepository.Update(country));
+        UnitOfWork.CountryRepository.Update(country);
+        Assert.Throws<DbUpdateConcurrencyException>(() => UnitOfWork.SaveChanges());
     }
 
     [Test]

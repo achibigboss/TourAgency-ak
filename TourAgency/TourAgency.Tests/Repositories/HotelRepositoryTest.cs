@@ -15,7 +15,7 @@ public class HotelRepositoryTest : RepositoryTestsBase
         UnitOfWork.SaveChanges();
 
         using var ctx = CreateContext();
-        Assert.That(ctx.Set<Hotel>().Find(hotel.HotelId).HotelName, Is.EqualTo("test"));
+        Assert.That(ctx.Set<Hotel>().Find(hotel.HotelId)!.HotelName, Is.EqualTo("test"));
     }
 
     [Test]
@@ -26,6 +26,7 @@ public class HotelRepositoryTest : RepositoryTestsBase
 
         UnitOfWork.HotelRepository.Update(hotel);
 
+        UnitOfWork.SaveChanges();
         using var ctx = CreateContext();
         Assert.That(ctx.Set<Hotel>().Find(3)!.PricePerDay, Is.EqualTo(hotel.PricePerDay));
     }
@@ -34,10 +35,12 @@ public class HotelRepositoryTest : RepositoryTestsBase
     public void DeleteTest_ShouldDeleteValidData()
     {
         UnitOfWork.HotelRepository.Delete(7);
+        UnitOfWork.SaveChanges();
 
         using var ctx = CreateContext();
         var all = UnitOfWork.HotelRepository.GetAll().ToList();
 
+        UnitOfWork.SaveChanges();
         Assert.That(ctx.Set<Hotel>().Find(7), Is.Null);
         Assert.That(all, Has.Count.EqualTo(6));
     }
@@ -82,7 +85,8 @@ public class HotelRepositoryTest : RepositoryTestsBase
             CityId = 2
         };
 
-        Assert.Throws<DbUpdateConcurrencyException>(() => UnitOfWork.HotelRepository.Update(hotel));
+        UnitOfWork.HotelRepository.Update(hotel);
+        Assert.Throws<DbUpdateConcurrencyException>(() => UnitOfWork.SaveChanges());
     }
 
     [Test]

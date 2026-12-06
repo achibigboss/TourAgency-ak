@@ -11,10 +11,11 @@ public class CountryRepositoryTests : RepositoryTestsBase
     {
         var country = new Country { CountryName = "Test" };
 
-        var id = UnitOfWork.CountryRepository.Insert(country);
+        UnitOfWork.CountryRepository.Insert(country);
+        UnitOfWork.SaveChanges();
 
         using var ctx = CreateContext();
-        Assert.That(ctx.Set<Country>().Find(id).CountryName, Is.EqualTo("Test"));
+        Assert.That(ctx.Set<Country>().Find(country.CountryId).CountryName, Is.EqualTo("Test"));
     }
 
     [Test]
@@ -64,7 +65,8 @@ public class CountryRepositoryTests : RepositoryTestsBase
     {
         var country = new Country { CountryName = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" };
 
-        Assert.Throws<DbUpdateException>(() => UnitOfWork.CountryRepository.Insert(country));
+        UnitOfWork.CountryRepository.Insert(country);
+        Assert.Throws<DbUpdateException>(() => UnitOfWork.SaveChanges());
     }
 
 

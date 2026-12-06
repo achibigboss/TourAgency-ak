@@ -11,10 +11,11 @@ public class HotelRepositoryTest : RepositoryTestsBase
     {
         var hotel = new Hotel { HotelName = "test", Stars = 5, PricePerDay = 150.00m, MealsIncluded = true, ExtraServices = "Spa, Airport transfer", CityId = 2  };
 
-        var id = UnitOfWork.HotelRepository.Insert(hotel);
+        UnitOfWork.HotelRepository.Insert(hotel);
+        UnitOfWork.SaveChanges();
 
         using var ctx = CreateContext();
-        Assert.That(ctx.Set<Hotel>().Find(id).HotelName, Is.EqualTo("test"));
+        Assert.That(ctx.Set<Hotel>().Find(hotel.HotelId).HotelName, Is.EqualTo("test"));
     }
 
     [Test]
@@ -63,7 +64,8 @@ public class HotelRepositoryTest : RepositoryTestsBase
     {
         var hotel = new Hotel { HotelName = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" };
 
-        Assert.Throws<DbUpdateException>(() => UnitOfWork.HotelRepository.Insert(hotel));
+        UnitOfWork.HotelRepository.Insert(hotel);
+        Assert.Throws<DbUpdateException>(() => UnitOfWork.SaveChanges());
     }
 
     [Test]

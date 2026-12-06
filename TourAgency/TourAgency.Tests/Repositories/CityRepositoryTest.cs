@@ -11,10 +11,11 @@ public class CityRepositoryTest : RepositoryTestsBase
     {
         var city = new City { CityName = "Test5" , CountryId = 3};
 
-        var id = UnitOfWork.CityRepository.Insert(city);
+        UnitOfWork.CityRepository.Insert(city);
+        UnitOfWork.SaveChanges();
 
         using var ctx = CreateContext();
-        Assert.That(ctx.Set<City>().Find(id)!.CityName, Is.EqualTo("Test5"));
+        Assert.That(ctx.Set<City>().Find(city.CityId)!.CityName, Is.EqualTo("Test5"));
     }
 
     [Test]
@@ -63,7 +64,8 @@ public class CityRepositoryTest : RepositoryTestsBase
     {
         var city = new City { CityName = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" };
 
-        Assert.Throws<DbUpdateException>(() => UnitOfWork.CityRepository.Insert(city));
+        UnitOfWork.CityRepository.Insert(city);
+        Assert.Throws<DbUpdateException>(() => UnitOfWork.SaveChanges());
     }
 
     [Test]

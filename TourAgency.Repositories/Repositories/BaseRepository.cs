@@ -26,16 +26,11 @@ internal abstract class BaseRepository<T> : IBaseRepositories<T> where T : class
        return _dbSet.AsNoTracking().ToList();
     }
 
-    public virtual int Insert(T enitity)
+    public virtual void Insert(T enitity)
     {
         ArgumentNullException.ThrowIfNull(enitity);
 
         _dbSet.Add(enitity);
-        _context.SaveChanges();
-
-        var entry = _context.Entry(enitity);
-        var keyName = entry.Metadata.FindPrimaryKey()!.Properties[0].Name;
-        return Convert.ToInt32(entry.Property(keyName).CurrentValue);
     }
 
     public virtual void Update(T enitity)

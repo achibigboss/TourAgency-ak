@@ -27,7 +27,7 @@ internal abstract class BaseRepository<T> : IBaseRepositories<T> where T : class
        return _dbSet.AsNoTracking().ToList();
     }
 
-    public virtual IEnumerable<T> search(Expression<Func<T, bool>> predicate)
+    public virtual IEnumerable<T> Search(Expression<Func<T, bool>> predicate)
     {
         return _dbSet.AsNoTracking().Where(predicate).ToList();
     }
